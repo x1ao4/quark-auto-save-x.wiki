@@ -1,2 +1,1 @@
-夸克自动转存
-
+本项目是在 [Cp0204/quark-auto-save](https://github.com/Cp0204/quark-auto-save) 的基础上修改而来的，增加了几个功能，新增功能的代码都是通过 AI 完成的，不保证功能的稳定性。
