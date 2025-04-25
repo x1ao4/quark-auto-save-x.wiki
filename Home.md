@@ -15,7 +15,7 @@
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/7b0c1114-4e9f-4f2c-b07f-1453d2317fc7" />
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/795878a5-571e-4e41-be64-eb54887c234c" />
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/a7a196ef-b614-40c4-9068-a13f4694c143" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/4d2fac7d-5879-41a3-8537-4391eca1977d" />
 
 ### 2.5 剧集命名
 
