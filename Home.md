@@ -47,3 +47,39 @@
 | `\[(\d+)\]`            | `[05]`                                                 | 匹配英文方括号中的数字           |
 | `【(\d+)】`            | `【05】`                                               | 匹配中文全角括号中的数字         |
 | `_?(\d+)_?`            | `_05_`、`_05`、`05_`、`05`                             | 匹配数字，前后可有下划线         |
+
+### Docker 部署
+
+Docker CLI
+
+```shell
+docker run -d \
+  --name quark-auto-save-x \
+  -p 5005:5005 \
+  -e WEBUI_USERNAME=自定义用户名 \
+  -e WEBUI_PASSWORD=自定义密码 \
+  -v /自定义配置文件的存储目录/quark-auto-save-x/config:/app/config \
+  -v /自定义生成文件的存储目录:/media \  # 可选，插件 alist_strm_gen 生成 strm 使用
+  --restart unless-stopped \
+  x1ao4/quark-auto-save-x:latest
+```
+
+Docker Compose
+
+```yaml
+version: "3.3"
+services:
+  quark-auto-save-x:
+    image: x1ao4/quark-auto-save-x:latest
+    container_name: quark-auto-save-x
+    ports:
+      - 5005:5005
+    environment:
+      WEBUI_USERNAME: 自定义用户名
+      WEBUI_PASSWORD: 自定义密码
+    volumes:
+      - /自定义配置文件的存储目录/quark-auto-save-x/config:/app/config
+      - /自定义生成文件的存储目录:/media  # 可选，插件 alist_strm_gen 生成 strm 使用
+    restart: unless-stopped
+networks: {}
+```
