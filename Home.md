@@ -50,7 +50,7 @@
 
 ### Docker 部署
 
-Docker CLI
+Docker Run
 
 ```shell
 docker run -d \
