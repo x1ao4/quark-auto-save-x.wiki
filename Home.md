@@ -1,4 +1,4 @@
-本项目是在 [Cp0204/quark-auto-save:0.5.3.1](https://github.com/Cp0204/quark-auto-save) 的基础上修改而来的（感谢 [Cp0204](https://github.com/Cp0204)），我增加了几个功能，新增功能的代码都是通过 AI 完成的，不保证功能的稳定性。本项目修改后的版本为个人需求定制版，目的是满足我自己的使用需求，某些（我不用的）功能可能会因为修改而出现 BUG，不一定会被修复，请悉知。
+本项目是在 [Cp0204/quark-auto-save:0.5.3.1](https://github.com/Cp0204/quark-auto-save) 的基础上修改而来的（感谢 [Cp0204](https://github.com/Cp0204)），我对整个 WebUI 进行了重塑，增加了更多实用功能，新增功能的代码都是通过 AI 完成的，不保证功能的稳定性。本项目修改后的版本为个人需求定制版，目的是满足我自己的使用需求，某些（我不用的）功能可能会因为修改而出现 BUG，不一定会被修复，请悉知。
 
 
 主要的新增功能如下（原版的正则命名功能依然有效，本项目可自由切换正则/顺序/剧集三种重命名模式）：
@@ -6,6 +6,9 @@
 ### 2.3 过滤规则
 
 通过在 `过滤规则` 一栏输入过滤词汇，可以过滤掉文件名（文件夹名、扩展名）中包含过滤词汇的项目，也就是不转存名称包含过滤词的项目。多个过滤词用逗号（ `，` 或 `,`）隔开，如 `纯享，txt，超前企划`，在同时需要过滤文件和使用正则重命名时比较方便，用来过滤综艺节目的非正片也比较简单。
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/e365060b-c3b3-4251-99a5-3415e8550f4d" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/40f9b078-6fa3-4813-9f77-97e72d784914" />
 
 ### 2.4 顺序命名
 
@@ -15,9 +18,8 @@
 
 通过与 `过滤规则` 搭配使用，该模式可以解决部分综艺节目的命名问题，先通过 `过滤规则` 排除非正片，然后对正片进行排序，该模式可以自动识别 `第1期`、`第2期`、`第3期` 以及 `第1期上`、`第1期中`、`第1期下` 和日期等文件名的顺序，可将大部分文件按照播出顺序排序，而不是单纯通过文本和上传时间来判断顺序。例如：
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/7b0c1114-4e9f-4f2c-b07f-1453d2317fc7" />
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/0e9e3a38-3d2b-4ddc-bc1d-5e6e102400b2" />
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/4d2fac7d-5879-41a3-8537-4391eca1977d" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/c8ad8d47-bb89-4786-abad-09fa4e564bfd" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/43a9e110-91e1-4a30-8289-1220cb7b108b" />
 
 ### 2.5 剧集命名
 
@@ -27,13 +29,11 @@
 
 该模式主要用于自动提取电视剧集的集编号，有点类似于 `$TV` 这个模式，不需要根据不同的资源名单独编辑表达式，并且只要通过一个剧集命名表达式就可以设置重命名的格式（不需要替换表达式就可以自定义格式）。应该可以识别大部分资源名。例如：
 
-<img width="812" alt="image" src="https://github.com/user-attachments/assets/3c3d8ec3-3ede-4796-9a3f-58c334e1f9ec" />
-<img width="812" alt="image" src="https://github.com/user-attachments/assets/1f230072-c2a0-48be-b421-5e7fdaa1d8bd" />
+<img width="812" alt="image" src="https://github.com/user-attachments/assets/a65b0ca3-d94d-45f4-bd68-c862adc69cd1" />
+<img width="812" alt="image" src="https://github.com/user-attachments/assets/6250603b-c789-4bbc-b507-25e33f23aefe" />
 <br><br>
 
 你可以在 `系统配置` 的 `剧集识别` 部分查看和编辑用于识别剧集编号的正则表达式：`集编号识别规则`，若你要转存的资源名不受支持，也可以自行增加表达式。多个表达式用 `|` 隔开。表达式的顺序代表了识别的优先级，越靠前越优先。每个表达式都需要包含一个 `(\d+)` 捕获组，它代表数字编号，表达式只需要包含 `(\d+)` 和数字编号前后的字符即可，注意特殊符号需要转义。若修改后出现问题可以改回默认值。
-
-<img width="812" alt="image" src="https://github.com/user-attachments/assets/10436df2-3be5-461d-b36e-34b0ba209ea2" />
 
 默认的集编号识别规则为：`第(\d+)集|第(\d+)期|第(\d+)话|(\d+)集|(\d+)期|(\d+)话|[Ee][Pp]?(\d+)|(\d+)[-_\\s]*4[Kk]|\[(\d+)\]|【(\d+)】|_?(\d+)_?`，含义如下：
 
