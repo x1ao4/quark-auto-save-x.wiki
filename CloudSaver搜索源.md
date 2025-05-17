@@ -6,12 +6,13 @@ CloudSaver 和本项目无需部署在同一服务器，**最佳实践为 CloudS
 
 ## 功能特点
 
-- 智能搜索: 输入任务名称时自动搜索相关资源
-- 一键导入: 点击搜索结果可自动填充分享链接
+- 智能搜索：输入任务名称时自动搜索相关资源
+- 一键导入：点击搜索结果可自动填充分享链接
+- 自动过滤：支持自动过滤失效链接，仅显示有效结果
 
 #### 预览：
 
-![image](https://github.com/user-attachments/assets/a5f462b4-8ed9-44a6-a5f1-03ae4295e2d7)
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/c2ee556f-1fd7-4faa-bf7d-6acf41e65390" />
 
 ## 配置说明
 
