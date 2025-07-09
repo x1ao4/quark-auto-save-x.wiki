@@ -110,7 +110,6 @@ services:
       - /自定义配置文件的存储目录/quark-auto-save-x/config:/app/config
       - /自定义生成文件的存储目录:/media  # 可选，插件 alist_strm_gen 生成 strm 使用
     restart: unless-stopped
-networks: {}
 ```
 
 默认管理地址：http://yourhost:5005
