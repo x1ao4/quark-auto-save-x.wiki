@@ -96,7 +96,7 @@ docker run -d \
   x1ao4/quark-auto-save-x:latest
 ```
 
-Docker Compose
+Docker Compose（推荐）
 
 ```yaml
 version: "3.3"
