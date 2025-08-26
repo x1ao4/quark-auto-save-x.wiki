@@ -7,7 +7,7 @@ QASX 集成了资源搜索功能，当你在任务配置中输入任务名称，
 - 一键跳转：点击搜索结果中的分享 ID 可跳转资源的夸克分享页面
 - 自动过滤：支持自动过滤失效、重复链接，仅显示有效结果
 
-### 预览：
+### 预览
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3d07bec1-80d2-46ee-bf8e-5ebe006df0b3" />
 
