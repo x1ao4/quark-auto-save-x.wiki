@@ -1,4 +1,4 @@
-QASX 集成了资源搜索功能，当你在任务配置中输入任务名称，或者在影视发现页面一键创建任务时，都将自动使用已配置的搜索来源进行资源智能搜索，你也可以随时通过任务配置中的资源搜索按钮手动搜索资源，目前支持的搜索来源有：[CloudSaver](https://github.com/jiangrui1994/CloudSaver)、[PanSou](https://github.com/fish2018/pansou) 和网络公开搜索（QAS 原作者提供的备用搜索服务）。
+QASX 集成了资源搜索功能，当你在任务配置中输入任务名称，或者在影视发现页面一键创建任务时，都将自动使用已配置的搜索来源进行资源智能搜索，你也可以随时通过任务配置中的资源搜索按钮手动搜索资源，目前支持的搜索来源有：[CloudSaver](https://github.com/jiangrui1994/CloudSaver)、[PanSou](https://github.com/fish2018/pansou)（推荐自行部署）和网络公开搜索（QAS 原作者提供的备用搜索服务）。
 
 ## 功能特点
 
