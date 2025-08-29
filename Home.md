@@ -137,7 +137,6 @@ docker run -d \
 Docker Compose（推荐）
 
 ```yaml
-version: "3.3"
 services:
   quark-auto-save-x:
     image: x1ao4/quark-auto-save-x:latest
