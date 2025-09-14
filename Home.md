@@ -155,7 +155,7 @@ services:
 
 | 环境变量         | 说明     |
 | ---------------- | -------- |
-| `WEBUI_USERNAME` | 用户名 |
-| `WEBUI_PASSWORD` | 密码 |
+| `WEBUI_USERNAME` | WebUI 用户名 |
+| `WEBUI_PASSWORD` | WebUI 密码 |
 | `PLUGIN_FLAGS`   | 插件标志，如使用 `-emby,-aria2` 来禁用某些插件 |
 | `PORT` | 端口，Host 模式可使用此变量更换端口 |
