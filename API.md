@@ -1,7 +1,7 @@
 ## 基础信息
 
 ### 项目概述
-夸克自动转存（Quark Auto Save X，简称 QASX）是一个基于 Flask 的 Web 应用，用于自动化管理夸克网盘文件的转存、重命名、整理等功能。项目支持多种命名模式、过滤规则、插件扩展等高级功能。
+夸克自动转存（Quark Auto Save X，简称 QASX）是一个基于 Flask 的 Web 应用，用于自动化管理夸克网盘文件的转存、重命名、整理等功能。项目支持多种命名模式、过滤规则、插件扩展等高级功能。（API 文档是使用 AI 生成的，但接口应该都是正确的，我测试了一些 GET 接口，基本没问题，也许部分参数会有细微差异，仅供参考）
 
 ### 技术栈
 - **后端框架**：Flask
@@ -40,14 +40,6 @@ Content-Type: application/x-www-form-urlencoded
 username=admin&password=admin
 ```
 
-**响应示例**
-```json
-{
-  "success": true,
-  "message": "登录成功"
-}
-```
-
 #### 登出接口
 ```http
 GET /logout
@@ -61,59 +53,6 @@ GET /logout
 #### 获取任务列表
 ```http
 GET /data?token=a1b2c3d4e5f6g7h8
-```
-
-**响应示例**
-```json
-{
-  "success": true,
-  "data": {
-    "tasklist": [
-      {
-        "taskname": "和平使者",
-        "shareurl": "https://pan.quark.cn/s/xxx",
-        "savepath": "影视/电视剧/和平使者 (2022)/和平使者 - S02",
-        "pattern": "和平使者 - S02E[]",
-        "replace": "",
-        "enddate": "",
-        "addition": {
-          "alist_strm_gen": {"auto_gen": true},
-          "aria2": {"auto_download": true, "pause": false},
-          "emby": {"try_match": true, "media_id": ""}
-        },
-        "ignore_extension": false,
-        "filterwords": "",
-        "runweek": [],
-        "sequence_naming": "",
-        "use_sequence_naming": false,
-        "episode_naming": "和平使者 - S02E[]",
-        "use_episode_naming": true,
-        "calendar_info": {
-          "extracted": {
-            "show_name": "和平使者",
-            "year": "2022",
-            "content_type": "tv"
-          },
-          "match": {
-            "matched_show_name": "和平使者",
-            "matched_year": "2022",
-            "tmdb_id": 110492,
-            "latest_season_number": 2
-          }
-        },
-        "content_type": "tv"
-      }
-    ],
-    "config": {
-      "cookie": ["_qk_bx_ck_v1=xxx"],
-      "push_config": {"QUARK_SIGN_NOTIFY": true},
-      "plugins": {
-        "emby": {"url": "", "token": ""},
-        "aria2": {"host_port": "172.17.0.1:6800", "secret": ""}
-      }
-    }
-  }
-}
 ```
 
 #### 添加任务
@@ -133,6 +72,20 @@ Content-Type: application/json
     "aria2": {"auto_download": true}
   }
 }
+```
+
+#### 获取相关资源
+```http
+GET /task_suggestions?token=a1b2c3d4e5f6g7h8&q=搜索关键词
+```
+
+**参数说明**
+- `q`：搜索关键词
+  - 系统会优先使用本地配置的搜索源（CloudSaver、PanSou 等），当本地搜索源不可用时，会自动回退到网络公开搜索
+
+#### 获取任务最新信息
+```http
+GET /task_latest_info?token=a1b2c3d4e5f6g7h8
 ```
 
 #### 更新配置
@@ -160,7 +113,7 @@ Content-Type: application/json
 
 #### 获取文件列表
 ```http
-GET /file_list?token=a1b2c3d4e5f6g7h8&folder_id=root&sort_by=file_name&sort_order=asc&page=1&page_size=50
+GET /file_list?token=a1b2c3d4e5f6g7h8&folder_id=root&sort_by=file_name&sort_order=asc&page=1&page_size=50&account_index=0&force_refresh=false
 ```
 
 **参数说明**
@@ -170,6 +123,8 @@ GET /file_list?token=a1b2c3d4e5f6g7h8&folder_id=root&sort_by=file_name&sort_orde
 - `sort_order`：排序顺序（asc、desc）
 - `page`：页码
 - `page_size`：每页数量
+- `account_index`：账号索引（默认为 0，支持多账号）
+- `force_refresh`：是否强制刷新缓存（默认为 false）
 
 #### 删除文件
 ```http
@@ -177,11 +132,20 @@ POST /delete_file?token=a1b2c3d4e5f6g7h8
 Content-Type: application/json
 
 {
-  "file_id": "文件ID",
+  "fid": "文件ID",
   "file_name": "文件名",
-  "account_index": 0
+  "account_index": 0,
+  "delete_records": false,
+  "save_path": "保存路径"
 }
 ```
+
+**参数说明**
+- `fid`：文件 ID（必填）
+- `file_name`：文件名（可选）
+- `account_index`：账号索引（默认为 0）
+- `delete_records`：是否同时删除转存记录（可选，默认为 false）
+- `save_path`：保存路径（删除记录时需要）
 
 #### 移动文件
 ```http
@@ -189,11 +153,16 @@ POST /move_file?token=a1b2c3d4e5f6g7h8
 Content-Type: application/json
 
 {
-  "file_id": "文件ID",
+  "file_ids": ["文件ID1", "文件ID2"],
   "target_folder_id": "目标文件夹ID",
   "account_index": 0
 }
 ```
+
+**参数说明**
+- `file_ids`：文件 ID 数组（必填）
+- `target_folder_id`：目标文件夹 ID（必填）
+- `account_index`：账号索引（默认为 0）
 
 #### 创建文件夹
 ```http
@@ -202,9 +171,15 @@ Content-Type: application/json
 
 {
   "parent_folder_id": "父文件夹ID",
-  "folder_name": "文件夹名"
+  "folder_name": "文件夹名",
+  "account_index": 0
 }
 ```
+
+**参数说明**
+- `parent_folder_id`：父文件夹 ID（必填）
+- `folder_name`：文件夹名（可选，默认为 `新建文件夹`）
+- `account_index`：账号索引（默认为 0）
 
 #### 批量重命名
 ```http
@@ -215,14 +190,28 @@ Content-Type: application/json
   "files": [
     {
       "file_id": "文件ID",
-      "file_name": "原文件名"
+      "file_name": "原文件名",
+      "new_name": "新文件名"
     }
   ],
   "pattern": "匹配表达式",
   "replace": "替换表达式",
-  "filterwords": "过滤词"
+  "filterwords": "过滤词",
+  "account_index": 0,
+  "save_path": "保存路径"
 }
 ```
+
+**参数说明**
+- `files`：文件列表（必填）
+  - `file_id`：文件 ID
+  - `file_name`：原文件名
+  - `new_name`：新文件名
+- `pattern`：匹配表达式（可选）
+- `replace`：替换表达式（可选）
+- `filterwords`：过滤词（可选）
+- `account_index`：账号索引（默认为 0）
+- `save_path`：保存路径（可选）
 
 #### 撤销重命名
 ```http
@@ -234,6 +223,25 @@ Content-Type: application/json
   "account_index": 0
 }
 ```
+
+**参数说明**
+- `save_path`：保存路径（必填）
+- `account_index`：账号索引（默认为 0）
+
+#### 重置文件夹
+```http
+POST /reset_folder?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "save_path": "保存路径",
+  "account_index": 0
+}
+```
+
+**参数说明**
+- `save_path`：保存路径（必填）
+- `account_index`：账号索引（默认为 0）
 
 ### 转存记录接口
 
@@ -311,6 +319,108 @@ Content-Type: application/json
   "field": "status",
   "value": "播出中"
 }
+```
+
+#### 日历流式更新
+```http
+GET /api/calendar/stream?token=a1b2c3d4e5f6g7h8
+```
+
+**说明**：提供 Server-Sent Events 流式更新，用于实时推送日历变化通知。
+
+#### 同步任务配置
+```http
+POST /api/calendar/sync_task_config?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+```
+
+**说明**：手动触发任务配置与数据库绑定关系的同步。
+
+#### 同步内容类型
+```http
+POST /api/calendar/sync_content_type?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+```
+
+**说明**：手动触发内容类型数据同步。
+
+#### 初始化日历数据
+```http
+POST /api/calendar/bootstrap?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "tmdb_id": 110492
+}
+```
+
+**说明**：初始化指定节目的日历数据。
+
+#### 刷新最新季
+```http
+POST /api/calendar/refresh_latest_season?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "tmdb_id": 110492
+}
+```
+
+#### 刷新季信息
+```http
+POST /api/calendar/refresh_season?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "tmdb_id": 110492,
+  "season_number": 2
+}
+```
+
+#### 获取节目信息
+```http
+GET /api/calendar/show_info?token=a1b2c3d4e5f6g7h8&tmdb_id=110492
+```
+
+#### 获取本地剧集信息
+```http
+GET /api/calendar/episodes_local?token=a1b2c3d4e5f6g7h8&tmdb_id=110492&season_number=2
+```
+
+#### 清理 TMDB 数据
+```http
+POST /api/calendar/purge_tmdb?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "tmdb_id": 110492
+}
+```
+
+#### 按任务清理
+```http
+POST /api/calendar/purge_by_task?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "task_name": "任务名称"
+}
+```
+
+#### 更新内容类型
+```http
+POST /api/calendar/update_content_type?token=a1b2c3d4e5f6g7h8
+Content-Type: application/json
+
+{
+  "tmdb_id": 110492,
+  "content_type": "tv"
+}
+```
+
+#### 获取内容类型
+```http
+GET /api/calendar/content_types?token=a1b2c3d4e5f6g7h8
 ```
 
 ### 豆瓣接口
@@ -417,8 +527,17 @@ GET /get_savepath_detail?token=a1b2c3d4e5f6g7h8&path=路径&account_index=0
 
 #### 预览重命名
 ```http
-GET /preview_rename?token=a1b2c3d4e5f6g7h8&folder_id=root&pattern=匹配表达式&replace=替换表达式
+GET /preview_rename?token=a1b2c3d4e5f6g7h8&folder_id=root&pattern=匹配表达式&replace=替换表达式&naming_mode=regex&include_folders=false&filterwords=&account_index=0
 ```
+
+**参数说明**
+- `folder_id`：文件夹 ID（默认为 root）
+- `pattern`：匹配表达式（可选，默认为 .*）
+- `replace`：替换表达式（可选）
+- `naming_mode`：命名模式（regex/sequence/episode，默认为 regex）
+- `include_folders`：是否包含文件夹（默认为 false）
+- `filterwords`：过滤词（可选）
+- `account_index`：账号索引（默认为 0）
 
 #### 检查重命名记录
 ```http
@@ -436,22 +555,36 @@ GET /api/has_rename_record?token=a1b2c3d4e5f6g7h8&save_path=路径
 - `500`：服务器内部错误
 
 ### 业务错误码
+
+**标准错误响应格式**
 ```json
 {
   "success": false,
-  "message": "错误描述",
-  "error_code": "ERROR_CODE"
+  "message": "错误描述"
 }
 ```
 
-**常见错误码**
-- `LOGIN_REQUIRED`：需要登录
-- `INVALID_PARAMS`：参数无效
-- `TASK_NOT_FOUND`：任务不存在
-- `FILE_NOT_FOUND`：文件不存在
-- `PERMISSION_DENIED`：权限不足
-- `QUARK_API_ERROR`：夸克 API 错误
-- `PLUGIN_ERROR`：插件执行错误
+**带错误码的响应格式**（部分接口使用）
+```json
+{
+  "success": false,
+  "code": 1,
+  "message": "错误描述"
+}
+```
+
+**常见错误信息**
+- `未登录`：需要登录认证
+- `缺少必要字段: xxx`：缺少必需参数
+- `账号索引无效`：账号索引超出范围
+- `任务没有保存路径`：任务配置不完整
+- `插件未正确配置`：插件配置错误
+- `TMDB API 未配置`：TMDB API 密钥未设置
+- `参数无效`：请求参数格式错误
+- `文件不存在`：指定文件不存在
+- `权限不足`：没有操作权限
+- `夸克 API 错误`：夸克网盘 API 调用失败
+- `插件执行错误`：插件执行过程中出错
 
 ## 使用限制
 
@@ -550,4 +683,3 @@ class PluginName:
 - `WEBUI_PASSWORD`：WebUI 密码
 - `PLUGIN_FLAGS`：插件标志，如使用 `-emby,-aria2` 来禁用某些插件
 - `PORT`：服务端口
-
