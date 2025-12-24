@@ -1,4 +1,41 @@
-## 基础信息
+## 如何获取 TMDB API 密钥
+TMDB API 密钥用于获取电视节目的元数据信息，包括节目海报、剧/季/集的基本信息等。
+
+1. 打开 [TMDB 官网](https://www.themoviedb.org/) 并登录账号（没有账号请先注册）。
+2. 点击右上角头像 → **账户设置**。
+3. 进入 [API 页面](https://www.themoviedb.org/settings/api)。
+4. 点击 **请求 API 密钥** 下方的 **click here**，确认为个人用途。
+5. 填写 **Developer Plan** 的申请信息，按实际情况填写信息，填写完毕后点击 **Subscribe** 按钮，即可申请成功。
+6. 返回 API 设置页面，在 **API 密钥** 下方复制自己的 API 密钥。
+7. 将密钥粘贴到夸克自动转存 → 系统配置 → API → **TMDB API 密钥**输入框并保存。
+
+配置后可自动匹配电视节目、获取海报和基本信息，并在追剧日历中显示节目信息。配置 TMDB API 密钥可大幅提升 QASX 的用户体验，很多自动追剧相关功能都依赖 TMDB 数据，强烈建议配置。
+
+### 注意事项
+- API 密钥是免费的，但请合理使用，避免频繁请求。
+- 请妥善保管你的 API 密钥，不要泄露给他人。
+- 如果密钥丢失，可以在 TMDB 设置页面重新查看。
+- 如果申请被拒绝，可以尝试重新申请或联系 TMDB 支持团队。
+
+## 如何获取 Trakt Client ID
+Trakt Client ID 用于获取电视节目的准确播出时间信息，可提高自动追剧的效率和精确度。
+
+1. 打开 [Trakt 官网](https://trakt.tv) 并登录账号（没有账号请先注册）。
+2. 点击右上角头像 → **Settings** → **Your API Apps**。
+3. 点击 **New Application**。
+4. 在 **Name** 处填写 QASX，在 **Redirect uri** 处填写 `urn:ietf:wg:oauth:2.0:oob`，点击 **SAVE APP**。
+5. 保存成功后，页面会显示你刚创建的应用详情，复制 **Client ID**。
+6. 将 Client ID 粘贴到夸克自动转存 → 系统配置 → API → **Trakt Client ID** 输入框并保存。
+
+配置后可获取电视节目的准确播出时间，转换为本地时区显示，并在追剧日历中显示播出时间表。配置 Trakt Client ID 可有效提升任务执行时间的准确度，更及时的反应节目和任务的实时状态，强烈建议配置。
+
+### 注意事项
+- Trakt API 是免费的，但请遵守使用条款。
+- 请妥善保管你的 Client ID，不要泄露给他人。
+- 如果 Client ID 丢失，可以在 Trakt 设置页面的 Your API Apps 页面重新查看。
+- 本应用只需要 Client ID，不需要 Client Secret。
+
+## QASX API
 
 ### 项目概述
 夸克自动转存（Quark Auto Save X，简称 QASX）是一个基于 Flask 的 Web 应用，用于自动化管理夸克网盘文件的转存、重命名、整理等功能。项目支持多种命名模式、过滤规则、插件扩展等高级功能。（API 文档是使用 AI 生成的，但接口应该都是正确的，我测试了一些 GET 接口，基本没问题，也许部分参数会有细微差异，仅供参考）
@@ -682,4 +719,5 @@ class PluginName:
 - `WEBUI_USERNAME`：WebUI 用户名
 - `WEBUI_PASSWORD`：WebUI 密码
 - `PLUGIN_FLAGS`：插件标志，如使用 `-emby,-aria2` 来禁用某些插件
-- `PORT`：服务端口
+- `PORT`：服务端口，Host 模式可使用此变量更换端口
+- `DEBUG`：调试模式开关，可使用 `true` 或 `false` 来开启或关闭，调试模式将输出更详细的日志信息
