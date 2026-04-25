@@ -21,7 +21,7 @@ TMDB API 密钥用于获取电视节目的元数据信息，包括节目海报�
 Trakt Client ID 用于获取电视节目的准确播出时间信息，可提高自动追剧的效率和精确度。
 
 1. 打开 [Trakt 官网](https://trakt.tv) 并登录账号（没有账号请先注册）。
-2. 点击右上角头像 → **Settings** → **Your API Apps**。
+2. 将鼠标移至左下角头像处呼出 **Settings** 按钮，点击 → **Settings** → **Advanced** → **Your API Apps**。
 3. 点击 **New Application**。
 4. 在 **Name** 处填写 QASX，在 **Redirect uri** 处填写 `urn:ietf:wg:oauth:2.0:oob`，点击 **SAVE APP**。
 5. 保存成功后，页面会显示你刚创建的应用详情，复制 **Client ID**。
